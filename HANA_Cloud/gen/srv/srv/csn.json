@@ -533,7 +533,7 @@
       }
     },
     "CatalogService": {
-      "@source": "interaction_srv.cds",
+      "@source": "srv/interaction_srv.cds",
       "kind": "service",
       "@requires": [
         "authenticated-user",
@@ -1104,7 +1104,7 @@
     }
   },
   "meta": {
-    "creator": "CDS Compiler v2.15.10",
+    "creator": "CDS Compiler v3.9.4",
     "flavor": "inferred"
   },
   "$version": "2.0"

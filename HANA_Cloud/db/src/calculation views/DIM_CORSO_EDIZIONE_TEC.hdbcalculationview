@@ -218,6 +218,7 @@ END</formula>
         <viewAttribute id="FACILITY_ID"/>
         <viewAttribute id="FACILITY_DESC"/>
         <viewAttribute id="CPNT_TYP_ID_KEY"/>
+      <viewAttribute id="CANCELLED"/>
       <viewAttribute hidden="true" id="JOIN$CPNT_ID$ACT_CPNT_ID"/>
       <viewAttribute hidden="true" id="JOIN$CPNT_TYP_ID_KEY$CPNT_TYP_ID"/>
     </viewAttributes>
@@ -251,6 +252,7 @@ END</formula>
         <mapping xsi:type="Calculation:AttributeMapping" target="ENRL_CUT_DTE" source="ENRL_CUT_DTE"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="FACILITY_ID" source="FACILITY_ID"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="FACILITY_DESC" source="FACILITY_DESC"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="CANCELLED" source="CANCELLED"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$CPNT_ID$ACT_CPNT_ID" source="ACT_CPNT_ID"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$CPNT_TYP_ID_KEY$CPNT_TYP_ID" source="CPNT_TYP_ID"/>
       </input>
@@ -350,6 +352,7 @@ END</formula>
         <viewAttribute id="FACILITY_DESC"/>
         <viewAttribute id="CPNT_TYP_ID_KEY"/>
         <viewAttribute id="MAX_END_DATE"/>
+      <viewAttribute id="CANCELLED"/>
       <viewAttribute hidden="true" id="JOIN$SCHD_ID$SCHD_ID"/>
       <viewAttribute hidden="true" id="JOIN$CPNT_ID$CPNT_ID"/>
     </viewAttributes>
@@ -378,6 +381,7 @@ END</formula>
         <mapping xsi:type="Calculation:AttributeMapping" target="FACILITY_ID" source="FACILITY_ID"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="FACILITY_DESC" source="FACILITY_DESC"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="CPNT_TYP_ID_KEY" source="CPNT_TYP_ID_KEY"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="CANCELLED" source="CANCELLED"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$SCHD_ID$SCHD_ID" source="SCHD_ID"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$CPNT_ID$CPNT_ID" source="CPNT_ID"/>
       </input>
@@ -456,7 +460,9 @@ END</formula>
         <viewAttribute id="FACILITY_DESC"/>
         <viewAttribute id="CPNT_TYP_ID_KEY"/>
         <viewAttribute id="MAX_END_DATE"/>
-      </viewAttributes>
+      
+      <viewAttribute id="CANCELLED"/>
+    </viewAttributes>
     <calculatedViewAttributes>
         <calculatedViewAttribute datatype="NVARCHAR" id="STATUS_CORSO_ITA" length="10" expressionLanguage="SQL">
           <formula>
@@ -469,9 +475,10 @@ ELSE '0' end</formula>
         <calculatedViewAttribute datatype="NVARCHAR" id="STATUS_EDIZIONE" length="10" expressionLanguage="SQL">
           <formula>CASE 
 
-WHEN &quot;NOTACTIVE_1&quot; = 'Y' THEN 'CHIUSO'
-WHEN &quot;NOTACTIVE_1&quot; = 'N' AND &quot;ENDDATE_STAMP&quot; &lt; NOW() THEN 'APERTO'
-WHEN &quot;NOTACTIVE_1&quot; = 'N' AND &quot;ENDDATE_STAMP&quot; &gt; NOW() THEN 'INCORSO'
+WHEN &quot;NOTACTIVE_1&quot; = 'Y' AND &quot;CANCELLED&quot; = 'N' THEN 'CHIUSO'
+WHEN &quot;CANCELLED&quot; = 'Y' THEN 'ANNULLATO'
+WHEN &quot;NOTACTIVE_1&quot; = 'N' AND &quot;ENDDATE_STAMP&quot; &lt; NOW() AND &quot;CANCELLED&quot; = 'N' THEN 'APERTO'
+WHEN &quot;NOTACTIVE_1&quot; = 'N' AND &quot;ENDDATE_STAMP&quot; &gt; NOW() AND &quot;CANCELLED&quot; = 'N' THEN 'INCORSO'
 
 END</formula>
         </calculatedViewAttribute>
@@ -487,9 +494,10 @@ ELSE '0' end
         <calculatedViewAttribute datatype="NVARCHAR" id="STATUS_EDIZIONE_DEU" length="30" expressionLanguage="SQL">
           <formula>CASE 
 
-WHEN &quot;NOTACTIVE_1&quot; = 'Y' THEN 'CLOSED'
-WHEN &quot;NOTACTIVE_1&quot; = 'N' AND &quot;ENDDATE_STAMP&quot; &lt; NOW() THEN 'OPEN'
-WHEN &quot;NOTACTIVE_1&quot; = 'N' AND &quot;ENDDATE_STAMP&quot; &gt; NOW() THEN 'IN PROGRESS'
+WHEN &quot;NOTACTIVE_1&quot; = 'Y' AND &quot;CANCELLED&quot; = 'N' THEN 'CLOSED'
+WHEN &quot;CANCELLED&quot; = 'Y' THEN 'CANCELLED'
+WHEN &quot;NOTACTIVE_1&quot; = 'N' AND &quot;ENDDATE_STAMP&quot; &lt; NOW() AND &quot;CANCELLED&quot; = 'N' THEN 'OPEN'
+WHEN &quot;NOTACTIVE_1&quot; = 'N' AND &quot;ENDDATE_STAMP&quot; &gt; NOW() AND &quot;CANCELLED&quot; = 'N' THEN 'IN PROGRESS'
 
 END</formula>
         </calculatedViewAttribute>

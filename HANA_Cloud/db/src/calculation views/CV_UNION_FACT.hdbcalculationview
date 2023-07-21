@@ -134,7 +134,7 @@
       </input>
     <joinAttribute name="JOIN$SCHD_ID$SCHD_ID"/>
   </calculationView>
-  <calculationView xsi:type="Calculation:JoinView" id="Join_2" joinType="leftOuter">
+  <calculationView xsi:type="Calculation:UnionView" id="Union_1">
     <viewAttributes>
       <viewAttribute id="CALMONTH"/>
       <viewAttribute id="STUD_ID"/>
@@ -148,15 +148,9 @@
       <viewAttribute id="END_DATE_CPNT"/>
       <viewAttribute id="CALMONTH_ISCR"/>
       <viewAttribute id="NUMEROORE" aggregationType="sum"/>
-      <viewAttribute hidden="true" id="JOIN$CALMONTH$CALMONTH"/>
-      <viewAttribute hidden="true" id="JOIN$STUD_ID$STUDENTE"/>
-      <viewAttribute hidden="true" id="JOIN$SCHD_ID$SCHD_ID"/>
-      <viewAttribute hidden="true" id="JOIN$START_DATE_CPNT$START_DATE_CPNT"/>
-      <viewAttribute hidden="true" id="JOIN$END_DATE_CPNT$END_DATE_CPNT"/>
-      <viewAttribute hidden="true" id="JOIN$CALMONTH_ISCR$CALMONTH_CONS"/>
     </viewAttributes>
     <calculatedViewAttributes/>
-    <input node="Join_1">
+    <input node="Join_1" emptyUnionBehavior="NO_ROW">
       <mapping xsi:type="Calculation:AttributeMapping" target="CALMONTH" source="CALMONTH"/>
       <mapping xsi:type="Calculation:AttributeMapping" target="STUD_ID" source="STUD_ID"/>
       <mapping xsi:type="Calculation:AttributeMapping" target="SCHD_ID" source="SCHD_ID"/>
@@ -168,28 +162,22 @@
       <mapping xsi:type="Calculation:AttributeMapping" target="START_DATE_CPNT" source="START_DATE_CPNT"/>
       <mapping xsi:type="Calculation:AttributeMapping" target="END_DATE_CPNT" source="END_DATE_CPNT"/>
       <mapping xsi:type="Calculation:AttributeMapping" target="CALMONTH_ISCR" source="CALMONTH_ISCR"/>
-      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$CALMONTH$CALMONTH" source="CALMONTH"/>
-      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$STUD_ID$STUDENTE" source="STUD_ID"/>
-      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$SCHD_ID$SCHD_ID" source="SCHD_ID"/>
-      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$START_DATE_CPNT$START_DATE_CPNT" source="START_DATE_CPNT"/>
-      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$END_DATE_CPNT$END_DATE_CPNT" source="END_DATE_CPNT"/>
-      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$CALMONTH_ISCR$CALMONTH_CONS" source="CALMONTH_ISCR"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="NUMEROORE" null="true" value=""/>
     </input>
-    <input node="Projection_1">
+    <input node="Projection_1" emptyUnionBehavior="NO_ROW">
+      <mapping xsi:type="Calculation:AttributeMapping" target="CALMONTH" source="CALMONTH"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="STUD_ID" source="STUDENTE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="SCHD_ID" source="SCHD_ID"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="ENRL_DTE_PERIOD" null="true" value=""/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="ENRL_DTE_END_PERIOD" null="true" value=""/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="CANCEL_DTE_PERIOD" null="true" value=""/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="FLAG_ISCRIZIONE" null="true" value=""/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="FLAG_ANNULLAMENTO" null="true" value=""/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="START_DATE_CPNT" source="START_DATE_CPNT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="END_DATE_CPNT" source="END_DATE_CPNT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="CALMONTH_ISCR" source="CALMONTH_CONS"/>
       <mapping xsi:type="Calculation:AttributeMapping" target="NUMEROORE" source="NUMEROORE"/>
-      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$CALMONTH$CALMONTH" source="CALMONTH"/>
-      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$STUD_ID$STUDENTE" source="STUDENTE"/>
-      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$SCHD_ID$SCHD_ID" source="SCHD_ID"/>
-      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$START_DATE_CPNT$START_DATE_CPNT" source="START_DATE_CPNT"/>
-      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$END_DATE_CPNT$END_DATE_CPNT" source="END_DATE_CPNT"/>
-      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$CALMONTH_ISCR$CALMONTH_CONS" source="CALMONTH_CONS"/>
     </input>
-    <joinAttribute name="JOIN$CALMONTH$CALMONTH"/>
-    <joinAttribute name="JOIN$STUD_ID$STUDENTE"/>
-    <joinAttribute name="JOIN$SCHD_ID$SCHD_ID"/>
-    <joinAttribute name="JOIN$START_DATE_CPNT$START_DATE_CPNT"/>
-    <joinAttribute name="JOIN$END_DATE_CPNT$END_DATE_CPNT"/>
-    <joinAttribute name="JOIN$CALMONTH_ISCR$CALMONTH_CONS"/>
   </calculationView>
   <calculationView xsi:type="Calculation:RankView" id="Rank_1">
     <descriptions/>
@@ -208,7 +196,7 @@
         <viewAttribute id="NUMEROORE"/>
       </viewAttributes>
     <calculatedViewAttributes/>
-      <input node="Join_2"/>
+      <input node="Union_1"/>
     <windowFunction dynamicPartitionAttributes="false">
       <partitionViewAttributeName>SCHD_ID</partitionViewAttributeName>
       <partitionViewAttributeName>CALMONTH</partitionViewAttributeName>
@@ -314,41 +302,27 @@
 <layout>
   <shapes>
       <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
-        <upperLeftCorner x="355.6539151568336" y="112"/>
+        <upperLeftCorner x="355" y="112"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_3" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="302" y="766.9999964237213"/>
+        <upperLeftCorner x="302" y="766"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_1" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="406.20849524413177" y="606.9999976158142"/>
+        <upperLeftCorner x="406" y="606"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_2" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="91.99999999999997" y="871.9999964237213"/>
+        <upperLeftCorner x="91" y="871"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
-    
-    <shape expanded="true" modelObjectName="Join_2" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="341.74553212747315" y="466.9999988079071"/>
-      <rectangleSize height="30" width="160"/>
-    </shape>
-  
-    <shape modelObjectName="Join_1" modelObjectNameSpace="Join_2" modelObjectType="JoinNodeInput">
-      <upperLeftCorner x="20" y="30"/>
-      <rectangleSize width="250"/>
-    </shape>
-    <shape modelObjectName="Projection_1" modelObjectNameSpace="Join_2" modelObjectType="JoinNodeInput">
-      <upperLeftCorner x="320" y="30"/>
-      <rectangleSize width="250"/>
-    </shape>
       <shape expanded="true" modelObjectName="Aggregation_1" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="91.99999999999997" y="766.9999964237213"/>
+        <upperLeftCorner x="91" y="766"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Join_1" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="118.6666666666666" y="606.9999976158142"/>
+        <upperLeftCorner x="118" y="606"/>
         <rectangleSize height="0" width="160"/>
       </shape>
     <shape modelObjectName="Projection_3" modelObjectNameSpace="Join_1" modelObjectType="JoinNodeInput">
@@ -359,12 +333,17 @@
       <upperLeftCorner x="320" y="30"/>
       <rectangleSize width="250"/>
     </shape>
+    <shape expanded="true" modelObjectName="Union_1" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="341" y="466"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+  
       <shape expanded="true" modelObjectName="Rank_1" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="341.7455321274731" y="361.9999988079071"/>
+        <upperLeftCorner x="341" y="361"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_4" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="355.6539151568336" y="217"/>
+        <upperLeftCorner x="355" y="217"/>
         <rectangleSize height="0" width="160"/>
       </shape></shapes>
 </layout>

@@ -338,7 +338,6 @@ END</formula>
  WHEN &quot;AGE_STUD&quot;&gt;=40 AND &quot;AGE_STUD&quot;&lt;=49 then 'A4049'
  WHEN &quot;AGE_STUD&quot;&gt;=50 AND &quot;AGE_STUD&quot;&lt;=59 then 'A5059'
  WHEN &quot;AGE_STUD&quot;&gt;=60 THEN 'A60'
- ELSE '0'
  
  END</formula>
         </calculatedViewAttribute>

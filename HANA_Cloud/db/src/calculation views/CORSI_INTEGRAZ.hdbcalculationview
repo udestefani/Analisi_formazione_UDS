@@ -520,8 +520,8 @@ ELSE &quot;ID_DOMINIO_SOURCE&quot; END</formula>
       <rectangleSize width="250"/>
     </shape>
     <shape modelObjectName="Projection_4" modelObjectNameSpace="Join_2" modelObjectType="JoinNodeInput">
-      <upperLeftCorner x="320" y="30"/>
-      <rectangleSize width="250"/>
+      <upperLeftCorner x="417" y="23"/>
+      <rectangleSize width="253"/>
     </shape>
       <shape expanded="true" modelObjectName="Union_1" modelObjectNameSpace="CalculationView">
         <upperLeftCorner x="118" y="376"/>
